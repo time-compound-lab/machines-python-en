@@ -185,7 +185,7 @@ def flodac_add(xs, ys):
         while i < len(acc):
             acc[i] ^= 1
             if acc[i] == 1:
-                break  # it became 1, so stop
+                break
             i += 1
     print(show(acc), "stage 2")
     return acc
