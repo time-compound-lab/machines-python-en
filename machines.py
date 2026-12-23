@@ -56,6 +56,8 @@ def add(nor, xs, ys, c):
     return writes, carries
 
 
+# Needs: add and to_bits, just above
+
 def show(bits):
     """The usual order, highest place on the left"""
     return "".join(str(b) for b in reversed(bits))
@@ -110,6 +112,8 @@ def turn(wheels, place, base):
     return kicks
 
 
+# Needs: turn, just above
+
 wheels = to_bits(5)
 print(show(wheels), "start")
 # 3 is 2 and 1
@@ -159,6 +163,8 @@ def air_nor(*inputs):
     return 0.0 if pushed else 20 * 0.30
 
 
+# Needs: air_nor, just above
+
 xs = [b * 6.0 for b in to_bits(5)]
 ys = [b * 6.0 for b in to_bits(3)]
 writes, carries = add(air_nor, xs, ys, 0.0)
@@ -167,7 +173,7 @@ print(writes[::-1])
 print(show([int(p >= 3.0) for p in writes]), "answer")
 
 
-# Needs: to_bits and show from Chapter 1
+# Needs: show from Chapter 1
 
 def flodac_add(xs, ys):
     acc = [a ^ b for a, b in zip(xs, ys)]
@@ -185,6 +191,8 @@ def flodac_add(xs, ys):
     print(show(acc), "stage 2")
     return acc
 
+
+# Needs: flodac_add, just above, and to_bits
 
 result = flodac_add(to_bits(5), to_bits(3))
 
@@ -209,6 +217,8 @@ def drop(flips, place):
         place += 1
     return path
 
+
+# Needs: drop, just above
 
 flips = to_bits(5)
 print(show(flips), "start")
@@ -238,11 +248,8 @@ for i, (v, t) in enumerate(writes):
     print(f"{2 ** i}s place settled at {t} ms")
 
 
-# Needs: to_bits and show from Chapter 1
-
 def carry_line(xs, ys):
-    """The carry arriving at each place"""
-    # nothing arrives at the 1s place
+    """Carry arriving at each place, 0 at the 1s"""
     line = [0]
     for a, b in zip(xs, ys):
         if a == b:
@@ -253,6 +260,8 @@ def carry_line(xs, ys):
             line.append(line[-1])
     return line
 
+
+# Needs: carry_line, just above, and Chapter 1
 
 xs, ys = to_bits(5), to_bits(3)
 line = carry_line(xs, ys)
@@ -275,6 +284,8 @@ class Relay:
         return self.closed
 
 
+# Needs: Relay, just above
+
 r = Relay()
 for volt in (0.0, 0.5, 1.0, 0.5, 0.0):
     print(f"{volt:>4.0%} voltage -> {r.step(volt)}")
@@ -296,6 +307,8 @@ def leak(feet, closed):
     return abs(coil / (coil + wire))
 
 
+# Needs: leak, just above
+
 print("  wire   was off   was on")
 for ft in (300, 600, 1000, 1400):
     before, after = leak(ft, 0), leak(ft, 1)
@@ -309,6 +322,8 @@ def switch_over(rng):
     """When two relays finish moving, 5 to 20 ms"""
     return rng.uniform(5, 20), rng.uniform(5, 20)
 
+
+# Needs: switch_over, just above
 
 rng = random.Random(1)
 trials = [switch_over(rng) for _ in range(1000)]
@@ -353,6 +368,8 @@ def tube_nor(*inputs):
     return 0.2 if flows else 1.0
 
 
+# Needs: tube_nor, just above
+
 xs = [1.0 if b else 0.2 for b in to_bits(5)]
 ys = [1.0 if b else 0.2 for b in to_bits(3)]
 writes, carries = add(tube_nor, xs, ys, 0.2)
@@ -367,6 +384,9 @@ def pulse(ring):
     # 1 when going from 9 back to 0
     carry = ring[9]
     return [ring[9]] + ring[:9], carry
+
+
+# Needs: pulse, just above
 
 ring = [0] * 10
 ring[5] = 1
@@ -428,6 +448,8 @@ def chain(v, stages):
     return seen
 
 
+# Needs: chain, just above
+
 for start in (0.05, 0.30, 0.45):
     seen = chain(start, 6)
     print(" ".join(f"{v:.2f}" for v in seen))
@@ -442,6 +464,8 @@ def stages_to_decide(start):
             return n
     return "never decides"
 
+
+# Needs: stages_to_decide, just above
 
 for gap in (0.1, 0.01, 0.0001, 0.00000001, 0):
     n = stages_to_decide(0.5 + gap)
@@ -478,6 +502,8 @@ def travel(blocks, repeater_every=None):
     return power
 
 
+# Needs: travel, just above
+
 print("blocks   dust only   repeater every 10")
 for blocks in (5, 14, 15, 40):
     plain, fixed = travel(blocks), travel(blocks, 10)
@@ -499,6 +525,8 @@ def send(stages, restore, rng):
             v = 1.0 if v >= 0.5 else 0.0
     return v >= 0.5
 
+
+# Needs: send, just above
 
 rng = random.Random(1)
 for restore in (False, True):
@@ -538,6 +566,8 @@ def add_one(tape):
     return "".join(cells), steps
 
 
+# Needs: add_one, just above
+
 tape = "0101"
 for _ in range(3):
     tape, steps = add_one(tape)
@@ -562,6 +592,8 @@ def look(p):
     return p(1)(0)
 
 
+# Needs: the functions just above
+
 xs = [ONE if b else ZERO for b in to_bits(5)]
 ys = [ONE if b else ZERO for b in to_bits(3)]
 writes, carries = add(pure_nor, xs, ys, ZERO)
@@ -578,6 +610,8 @@ def times(n):
         return run
     return number
 
+
+# Needs: times, just above
 
 plus = lambda m, n: lambda f: lambda x: m(f)(n(f)(x))
 eight = plus(times(5), times(3))
